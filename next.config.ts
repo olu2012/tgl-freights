@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Silence Prisma binary warnings on Vercel
+  serverExternalPackages: ["@prisma/client", "prisma"],
 };
 
 export default nextConfig;
