@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Booking {
+  id               String   @id @default(cuid())
+  reference        String   @unique
+  createdAt        DateTime @default(now())
+
+  // Sender
+  senderName       String
+  senderPhone      String
+  senderEmail      String
+  senderAddress    String
+
+  // Receiver
+  receiverName     String
+  receiverPhone    String
+  receiverAddress  String
+  receiverState    String
+
+  // Shipment
+  itemType         String
+  weightKg         Float
+  description      String
+  declaredValue    Float
+
+  // Collection
+  collectionType    String
+  collectionDate    String?
+  collectionAddress String?
+
+  // Financials
+  shippingCost     Float
+  insuranceCost    Float
+  collectionFee    Float
+  totalAmount      Float
+
+  // Payment
+  paymentStatus    String  @default("pending")
+  stripeSessionId  String?
+
+  // Tracking
+  status           String  @default("Booked")
+  trackingEvents   TrackingEvent[]
+}
+
+model TrackingEvent {
+  id        String   @id @default(cuid())
+  bookingId String
+  booking   Booking  @relation(fields: [bookingId], references: [id])
+  createdAt DateTime @default(now())
+  label     String
+  location  String
+  completed Boolean  @default(false)
+}
